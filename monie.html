@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Moniepoint Clone</title>
+    <style>
+        /* CSS STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #1a1a1a;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 51, 153, 0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .logo-box {
+            background: #003399; /* Moniepoint Brand Blue */
+            color: white;
+            width: 55px;
+            height: 55px;
+            line-height: 55px;
+            border-radius: 12px;
+            font-size: 26px;
+            font-weight: 800;
+            margin: 0 auto 24px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        p {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #003399;
+            box-shadow: 0 0 0 3px rgba(0, 51, 153, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background-color: #003399;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #002673;
+        }
+
+        .btn-primary:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* OTP Input Styling */
+        .otp-container {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .otp-input {
+            width: 45px;
+            height: 55px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .otp-input:focus {
+            border-color: #003399;
+        }
+
+        .footer-text {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .link-blue {
+            color: #003399;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div id="login-view" class="card">
+            <div class="logo-box">M</div>
+            <h2>Welcome Back</h2>
+            <p>Login to manage your business</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" id="login-btn" class="btn-primary">Continue</button>
+            </form>
+            <div class="footer-text">
+                Forgot password? <span class="link-blue">Reset here</span>
+            </div>
+        </div>
+
+        <div id="otp-view" class="card hidden">
+            <div class="logo-box">M</div>
+            <h2>Verify your identity</h2>
+            <p>We've sent a code to your registered device</p>
+            
+            <form id="otp-form">
+                <div class="otp-container">
+                    <input type="text" class="otp-input" maxlength="1" pattern="\d*">
+                    <input type="text" class="otp-input" maxlength="1" pattern="\d*">
+                    <input type="text" class="otp-input" maxlength="1" pattern="\d*">
+                    <input type="text" class="otp-input" maxlength="1" pattern="\d*">
+                    <input type="text" class="otp-input" maxlength="1" pattern="\d*">
+                    <input type="text" class="otp-input" maxlength="1" pattern="\d*">
+                </div>
+                <button type="submit" class="btn-primary">Verify & Login</button>
+            </form>
+            <div class="footer-text">
+                Didn't get a code? <span class="link-blue">Resend Code</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // HANDLE VIEW SWITCHING
+        const loginForm = document.getElementById('login-form');
+        const loginBtn = document.getElementById('login-btn');
+        const loginView = document.getElementById('login-view');
+        const otpView = document.getElementById('otp-view');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // UI Feedback: Disable button to simulate "Processing"
+            loginBtn.innerText = "Processing...";
+            loginBtn.disabled = true;
+
+            // Simulate a brief server delay
+            setTimeout(() => {
+                loginView.classList.add('hidden');
+                otpView.classList.remove('hidden');
+                // Focus the first OTP box automatically
+                document.querySelector('.otp-input').focus();
+            }, 800);
+        });
+
+        // OTP INPUT AUTO-FOCUS LOGIC
+        const inputs = document.querySelectorAll('.otp-input');
+
+        inputs.forEach((input, index) => {
+            // Move to next input on typing
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            // Handle backspace to move backward
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        // FINAL SUBMIT (SIMULATED)
+        document.getElementById('otp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Login Successful! Welcome to your dashboard.");
+        });
+    </script>
+</body>
+</html>
